@@ -41,13 +41,18 @@ ns.EventHandlers = {}
 
 local function OnEvent(self, event, ...)
 	if ns.EventHandlers[event] ~= nil then
-		ns.EventHandlers[event](...)
+		for i, func in ipairs(ns.EventHandlers[event]) do
+			func(...)
+		end
 	end
 end
 
 local function Register(event, func)
-	f:RegisterEvent(event)
-	ns.EventHandlers[event] = func
+	if ns.EventHandlers[event] == nil then
+		f:RegisterEvent(event)
+		ns.EventHandlers[event] = {}
+	end
+	table.insert(ns.EventHandlers[event], func)
 end
 
 f:SetScript("OnEvent", OnEvent)
