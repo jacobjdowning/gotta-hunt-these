@@ -1,7 +1,8 @@
+local addonName, ns = ...
 local f = CreateFrame("Frame")
 
 --Constants
-local quest_ids = {
+ns.quest_ids = {
     [1] = {91095, 91210, 91211},
     [2] = {91096, 91212, 91213},
     [3] = {91097, 91214, 91215},
@@ -36,17 +37,17 @@ local quest_ids = {
 
 --Utilities
 
-local EventHandlers = {}
+ns.EventHandlers = {}
 
 local function OnEvent(self, event, ...)
-	if EventHandlers[event] ~= nil then
-		EventHandlers[event](...)
+	if ns.EventHandlers[event] ~= nil then
+		ns.EventHandlers[event](...)
 	end
 end
 
 local function Register(event, func)
 	f:RegisterEvent(event)
-	EventHandlers[event] = func
+	ns.EventHandlers[event] = func
 end
 
 f:SetScript("OnEvent", OnEvent)
@@ -75,11 +76,9 @@ local function contains(list, e)
 end
 
 -- Addon Logic
-local quests_to_update
-
 local function PinAdded()
 	for pin in CovenantMissionFrame.MapTab.ScrollContainer:GetMap():EnumeratePinsByTemplate("AdventureMap_QuestOfferPinTemplate") do
-	   if contains(quests_to_update, pin.questID) then
+	   if contains(ns.quests_to_update, pin.questID) then
               pin.Icon:SetAtlas("UI-QuestPoiWrapper-QuestBang")
        end
     end
@@ -110,7 +109,7 @@ local function GetRequiredQuestIDs()
 	for criteria_index = 1, GetAchievementNumCriteria(62383) do
 		local _, _, completed = GetAchievementCriteriaInfo(62383, criteria_index)
 		if not completed then
-			quests_required = ConcatTables(quests_required, quest_ids[criteria_index])
+			quests_required = ConcatTables(quests_required, ns.quest_ids[criteria_index])
 		end	
 	end
 	return quests_required
@@ -126,9 +125,8 @@ local function AdventureMapUpdate()
 			table.insert(quests_to_do, id)
 		end
 	end
-    quests_to_update = quests_to_do
+    ns.quests_to_update = quests_to_do
 end
 
 Register("ADVENTURE_MAP_QUEST_UPDATE", AdventureMapUpdate)
 Register("ADVENTURE_MAP_UPDATE_POIS", AdventureMapUpdate)
-
