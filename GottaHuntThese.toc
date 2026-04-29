@@ -1,5 +1,5 @@
 ## Interface: 120005
-## Version: 0.0.1
+## Version: 0.0.2
 ## Title: Gotta Hunt These
 ## Notes: An addon for listing what available hunts are still needed for the Gotta Hunt Them All achievment
 ## Author: Jacatola
