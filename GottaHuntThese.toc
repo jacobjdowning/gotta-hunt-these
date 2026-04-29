@@ -1,7 +1,9 @@
 ## Interface: 120005
-## Version: 0.0.2
+## Version: @project-revision@ 
 ## Title: Gotta Hunt These
-## Notes: An addon for listing what available hunts are still needed for the Gotta Hunt Them All achievment
+## Notes: Changes icons for any Prey hunts needed for the Gotta Hunt Them All achievement 
 ## Author: Jacatola
+## IconTexture: 3565724
+## X-Curse-Project-ID: 1522030
 
 GottaHuntThese.lua
