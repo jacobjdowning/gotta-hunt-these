@@ -63,6 +63,9 @@ local function ConcatTables(a, b)
 end
 
 local function contains(list, e)
+	if not list then
+		return false
+	end
 	for _, element in ipairs(list) do	
 		if element == e then
 			return true
@@ -93,6 +96,9 @@ local function GetAvailableQuests()
 	local quests_available = {}
 	for choice = 1, C_AdventureMap.GetNumQuestOffers() do
 		local questID, _, _, _, title, description = C_AdventureMap.GetQuestOfferInfo(choice)
+		if not questID then
+			break
+		end
 		quests_available[questID] = title	
 	end
 	

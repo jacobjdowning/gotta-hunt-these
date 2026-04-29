@@ -1,2 +1,5 @@
+package-as: GottaHuntThese
+
 ignore:
   - LICENSE
+  - .gitignore
