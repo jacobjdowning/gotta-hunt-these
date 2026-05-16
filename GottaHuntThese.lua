@@ -1,5 +1,6 @@
 local addonName, ns = ...
 local f = CreateFrame("Frame")
+GottaHunt_DB = {}
 
 --Constants
 ns.quest_ids = {
@@ -112,10 +113,14 @@ end
 local function GetRequiredQuestIDs()
 	local quests_required = {}
 	for criteria_index = 1, GetAchievementNumCriteria(62383) do
-		local _, _, completed = GetAchievementCriteriaInfo(62383, criteria_index)
-		if not completed then
+		local _, _, ghta_completed = GetAchievementCriteriaInfo(62383, criteria_index)
+		local _, _, pnm_completed = GetAchievementCriteriaInfo(42703, criteria_index)
+		if (not ghta_completed) and Settings.GetValue("GottaHunt_GottaHuntThemAll") then
 			quests_required = ConcatTables(quests_required, ns.quest_ids[criteria_index])
-		end	
+		elseif (not pnm_completed) and Settings.GetValue("GottaHunt_NightmareMode") then
+			--index 3 used because only nightmare quests can complete this achievement
+			table.insert(quests_required, ns.quest_ids[criteria_index][3])	
+		end
 	end
 	return quests_required
 end
@@ -135,3 +140,36 @@ end
 
 Register("ADVENTURE_MAP_QUEST_UPDATE", AdventureMapUpdate)
 Register("ADVENTURE_MAP_UPDATE_POIS", AdventureMapUpdate)
+
+--Settings Panel
+local function CreateSettingsPanel()
+	category = Settings.RegisterVerticalLayoutCategory(addonName)
+
+	local gottaHuntCheck = Settings.RegisterAddOnSetting(category,
+		"GottaHunt_GottaHuntThemAll",
+		"GottaHunt_GottaHuntThemAll",
+		GottaHunt_DB,
+		type(false),
+		"Gotta Hunt Them All",
+		true
+	)
+	Settings.CreateCheckbox(category, gottaHuntCheck, "Highlights quests for the Gotta Hunt them All achievement")
+ 
+	local nightmareModeCheck = Settings.RegisterAddOnSetting(category,
+		"GottaHunt_NightmareMode",
+		"GottaHunt_NightmareMode",
+		GottaHunt_DB,
+		type(false),
+		"Prey: Nightmare Mode III",
+		false
+	)
+	Settings.CreateCheckbox(category, nightmareModeCheck, "Highlights quests needed for the Prey: Nightmare Mode III achievement")
+
+	Settings.RegisterAddOnCategory(category)
+end
+
+local function OnLoad()
+	CreateSettingsPanel()
+end
+
+Register("ADDON_LOADED", function(loaded) if loaded == addonName then OnLoad() end end)

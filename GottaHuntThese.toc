@@ -5,5 +5,6 @@
 ## Author: Jacatola
 ## IconTexture: 3565724
 ## X-Curse-Project-ID: 1522030
+## SavedVariables: GottaHunt_DB
 
 GottaHuntThese.lua
