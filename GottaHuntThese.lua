@@ -153,7 +153,7 @@ local function CreateSettingsPanel()
 		"Gotta Hunt Them All",
 		true
 	)
-	Settings.CreateCheckbox(category, gottaHuntCheck, "Highlights quests for the Gotta Hunt them All achievement")
+	Settings.CreateCheckbox(category, gottaHuntCheck, "Highlights quests needed for the Gotta Hunt Them All achievement")
  
 	local nightmareModeCheck = Settings.RegisterAddOnSetting(category,
 		"GottaHunt_NightmareMode",
